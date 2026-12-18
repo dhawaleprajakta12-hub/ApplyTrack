@@ -5,12 +5,14 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const errorMiddleware = require('./middleware/errorMiddleware');
 const healthRoutes = require('./routes/healthRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use('/api', healthRoutes);
+app.use('/api/applications', applicationRoutes);
 app.use(errorMiddleware);
 
 async function startServer() {
