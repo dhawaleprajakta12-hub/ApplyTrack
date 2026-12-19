@@ -1,4 +1,5 @@
 const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
 const {
   createApplication,
   getApplications,
@@ -9,6 +10,9 @@ const {
 } = require('../controllers/applicationController');
 
 const router = express.Router();
+
+// Protect all application routes with JWT
+router.use(protect);
 
 router.get('/stats', getDashboardStats);
 
